@@ -1,0 +1,46 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class MinhaJanelaPrincipal {
+
+    public static void main(String[] args) {
+
+        JFrame janela = new JFrame("Sistema Escolar");
+
+        janela.setSize(300, 200);
+        janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        janela.setLayout(new GridLayout(3, 1, 10, 10)); 
+        
+        JButton btnAluno = new JButton("MENU PROFESSOR");
+        JButton btnProfessor = new JButton("MENU ALUNO");
+        JButton btnDisciplina = new JButton("SAIR");
+
+        btnProfessor.addActionListener(e -> {
+            MinhaJanelaProfessor.main(null);
+        });
+
+       btnAluno.addActionListener(e -> {
+            MinhaJanelaAluno.main(null);
+        });
+
+        btnSair.addActionListener(e -> {
+            int opcao = JOptionPane.showConfirmDialog(
+                    janela,
+                    "Deseja realmente sair?",
+                    "Confirmação",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (opcao == JOptionPane.YES_OPTION) {
+                System.exit(0);
+            }
+        });
+
+        janela.add(btnProfessor);
+        janela.add(btnAluno);
+        janela.add(btnSair);
+
+        janela.setLocationRelativeTo(null); // Centraliza a janela
+        janela.setVisible(true);
+    }
+}
